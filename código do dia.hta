@@ -1,0 +1,118 @@
+<html>
+<head>
+<title>Sistema de Código Windows 10</title>
+<hta:application id="app" border="thin" scroll="no" maximizebutton="no" minimizebutton="no" windowstate="normal" />
+
+<style>
+    body { 
+        background-color: #ffffff; 
+        font-family: "Segoe UI", sans-serif; 
+        text-align: center; 
+        margin: 0;
+        padding: 20px;
+    }
+
+    h3 { font-weight: 300; color: #000000; margin-bottom: 20px; }
+
+    /* Estilo do Campo de Texto (Windows 10) */
+    input { 
+        padding: 8px; 
+        width: 200px; 
+        border: 2px solid #666666; 
+        font-size: 14px;
+        outline: none;
+    }
+    input:focus { border-color: #0078d7; }
+
+    /* Estilo dos Botões (Windows 10 Style) */
+    .win10-btn {
+        display: inline-block;
+        padding: 8px 30px;
+        margin: 5px;
+        background-color: #cccccc; /* Cor padrão do botão */
+        border: 2px solid #cccccc;
+        color: #000000;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .win10-btn:hover {
+        background-color: #d8d8d8;
+        border-color: #7a7a7a;
+    }
+
+    /* Botão de Destaque (OK) */
+    .btn-primary {
+        background-color: #0078d7;
+        border-color: #0078d7;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #1984d9;
+        border-color: #1984d9;
+    }
+
+    #menuAjuda { 
+        display: none; 
+        margin-top: 20px; 
+        padding-top: 15px; 
+        border-top: 1px solid #e5e5e5; 
+    }
+</style>
+
+<script language="vbscript">
+    Dim codigoCriado
+    window.resizeTo 450, 400
+
+    Sub Verificar()
+        ' Código de Hoje
+        hoje = Right("0" & Day(Date), 2) & Right("0" & Month(Date), 2)
+        
+        ' Código de Ontem
+        ontemData = DateAdd("d", -1, Date)
+        ontem = Right("0" & Day(ontemData), 2) & Right("0" & Month(ontemData), 2)
+        
+        digitado = document.getElementById("txtCodigo").value
+        
+        If digitado = hoje Or digitado = ontem Or (codigoCriado <> "" And digitado = codigoCriado) Then
+            MsgBox "Obrigado pelo número do dia!", 64, "Sucesso"
+            window.close
+        Else
+            MsgBox "Código incorreto!", 16, "Erro"
+        End If
+    End Sub
+
+    Sub MostrarAjuda()
+        document.getElementById("menuAjuda").style.display = "block"
+    End Sub
+
+    Sub CriarCodigo()
+        codigoCriado = InputBox("Defina um novo código personalizado:", "Criar Código")
+        If codigoCriado <> "" Then
+            MsgBox "Código '" & codigoCriado & "' registrado!", 64, "Configurado"
+        End If
+    End Sub
+
+    Sub Sair()
+        window.close
+    End Sub
+</script>
+</head>
+
+<body>
+    <h3>Digite o Código do Dia</h3>
+    
+    <input type="text" id="txtCodigo" maxlength="15"><br><br>
+    
+    <button class="win10-btn btn-primary" onclick="Verificar()">OK</button>
+    <button class="win10-btn" onclick="MostrarAjuda()">Ajuda</button>
+
+    <div id="menuAjuda">
+        <p style="font-size: 13px; color: #666;">Menu de Opções</p>
+        <button class="win10-btn" onclick="CriarCodigo()">Criar Código</button>
+        <button class="win10-btn" onclick="Sair()">Sair</button>
+    </div>
+</body>
+</html>
